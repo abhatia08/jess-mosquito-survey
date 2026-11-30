@@ -1,17 +1,64 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'"><title>Household mosquito survey · Demo</title>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Household mosquito survey · Field monitor</title>
 <style>
-:root{font:16px/1.45 "Segoe UI",system-ui,sans-serif;color:#172f29;background:#f6f6ef;--ink:#123f35;--muted:#4e625a;--line:#ccd2c5;--gold:#dfb85f;--teal:#367f70}*{box-sizing:border-box}body{margin:0}main,header{max-width:1250px;margin:auto;padding:24px clamp(16px,4vw,56px)}header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}header strong{font-family:Georgia,serif;letter-spacing:.025em}button,select{font:inherit;color:var(--ink);background:#fffefa;border:1px solid #788f80;border-radius:5px;padding:7px 11px;cursor:pointer}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #af7020;outline-offset:3px}h1,h2{font-family:Georgia,serif;color:var(--ink);font-weight:normal}h1{font-size:clamp(32px,4.5vw,60px);line-height:1.05;margin:10px 0}h2{font-size:25px;line-height:1.15;margin:0 0 8px}p{margin:4px 0 12px}.meta,.help,small{color:var(--muted)}.meta{margin:8px 0 25px}.grid{display:grid;grid-template-columns:1fr 1.4fr .9fr;gap:14px;align-items:stretch}section{border:1px solid var(--line);background:#fffefa;padding:clamp(15px,2vw,26px);border-radius:8px;min-width:0}.wide{grid-column:1/-1}.big{font-family:Georgia,serif;color:var(--ink);font-size:clamp(44px,6vw,74px);line-height:1.15}.pill{display:inline-block;background:#e2eadf;color:#264e40;padding:3px 9px;border-radius:4px;font-size:14px}.ring{width:72px;height:72px;border-radius:50%;flex-shrink:0;position:relative;background:#dde1d8}.ring:after{content:"";position:absolute;inset:13px;background:#fffefa;border-radius:50%}.flex{display:flex;align-items:center;gap:14px}.bar{height:8px;min-width:70px;background:#e3e6de;border-radius:2px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}.stripe{border-top:1px solid var(--line);padding-top:14px;margin-top:15px}.key{font-size:14px;color:var(--muted)}.map{display:block;width:100%;max-height:250px}.map path{stroke:#fbfaf3;stroke-width:.7;stroke-linejoin:round}.headrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}table{border-collapse:collapse;width:100%;margin:12px 0 0}th,td{text-align:left;border-top:1px solid var(--line);padding:9px 8px 9px 0;font-variant-numeric:tabular-nums}th{font-size:13px;font-weight:600;color:var(--muted)}.tablewrap{overflow-x:auto}.minimal{font-size:14px}.minimal td,.minimal th{padding:6px 3px 6px 0}details{margin:18px 0}summary{cursor:pointer;color:var(--ink)}.alert{color:#725316}footer{font-size:13px;margin:20px 0;color:var(--muted)}@media(max-width:880px){.grid{grid-template-columns:1fr 1fr}.flags{grid-column:1/-1}}@media(max-width:600px){.grid{grid-template-columns:1fr}.wide,.flags{grid-column:auto}header{flex-wrap:wrap}main{padding-top:18px}.big{font-size:51px}.bars th,.bars td{font-size:13px}}
+:root{font:16px/1.45 "Segoe UI",system-ui,sans-serif;color:#172f29;background:#f6f6ef;--ink:#123f35;--muted:#4e625a;--line:#ccd2c5;--gold:#dfb85f;--teal:#367f70}*{box-sizing:border-box}body{margin:0}main,header{max-width:1250px;margin:auto;padding:24px clamp(16px,4vw,56px)}header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}header strong{font-family:Georgia,serif;letter-spacing:.025em}button,select{font:inherit;color:var(--ink);background:#fffefa;border:1px solid #788f80;border-radius:5px;padding:7px 11px;cursor:pointer}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #af7020;outline-offset:3px}h1,h2{font-family:Georgia,serif;color:var(--ink);font-weight:normal}h1{font-size:clamp(32px,4.5vw,60px);line-height:1.05;margin:10px 0}h2{font-size:25px;line-height:1.15;margin:0 0 8px}p{margin:4px 0 12px}.meta,.help,small{color:var(--muted)}.meta{margin:8px 0 25px}.grid{display:grid;grid-template-columns:1fr 1.4fr .9fr;gap:14px;align-items:stretch}section{border:1px solid var(--line);background:#fffefa;padding:clamp(15px,2vw,26px);border-radius:8px;min-width:0}.wide{grid-column:1/-1}.big{font-family:Georgia,serif;color:var(--ink);font-size:clamp(44px,6vw,74px);line-height:1.15}.pill{display:inline-block;background:#e2eadf;color:#264e40;padding:3px 9px;border-radius:4px;font-size:14px}.ring{width:72px;height:72px;border-radius:50%;flex-shrink:0;position:relative;background:#dde1d8}.ring:after{content:"";position:absolute;inset:13px;background:#fffefa;border-radius:50%}.flex{display:flex;align-items:center;gap:14px}.menu{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.bar{height:8px;min-width:70px;background:#e3e6de;border-radius:2px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}.stripe{border-top:1px solid var(--line);padding-top:14px;margin-top:15px}.key{font-size:14px;color:var(--muted)}.map{display:block;width:100%;max-height:250px}.map path{stroke:#fbfaf3;stroke-width:.7;stroke-linejoin:round}.headrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}table{border-collapse:collapse;width:100%;margin:12px 0 0}th,td{text-align:left;border-top:1px solid var(--line);padding:9px 8px 9px 0;font-variant-numeric:tabular-nums}th{font-size:13px;font-weight:600;color:var(--muted)}.tablewrap{overflow-x:auto}.minimal{font-size:14px}.minimal td,.minimal th{padding:6px 3px 6px 0}details{margin:18px 0}summary{cursor:pointer;color:var(--ink)}#message{color:#814820}.alert{color:#725316}footer{font-size:13px;margin:20px 0;color:var(--muted)}@media(max-width:880px){.grid{grid-template-columns:1fr 1fr}.flags{grid-column:1/-1}}@media(max-width:600px){.grid{grid-template-columns:1fr}.wide,.flags{grid-column:auto}header{flex-wrap:wrap}main{padding-top:18px}.big{font-size:51px}.bars th,.bars td{font-size:13px}}
+#count-dialog{width:min(45rem,calc(100% - 2rem));max-height:calc(100% - 2rem);border:1px solid var(--line);border-radius:8px;padding:clamp(16px,4vw,32px);background:#fffefa;color:#172f29}
+#count-dialog::backdrop{background:#172f2980}
+.count-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:12px 16px;margin-bottom:12px}
+.count-fields label{display:flex;flex-direction:column;gap:4px}
+.count-fields input{font:inherit;color:inherit;min-width:0;width:100%;border:1px solid #788f80;border-radius:5px;padding:7px 9px;background:#fffefa}
+.count-fields input:focus-visible{outline:3px solid #af7020;outline-offset:2px}
+.count-area{min-width:0;margin:0 0 14px;padding:12px;border:1px solid var(--line);border-radius:5px}
+#count-error{color:#814820}
 </style>
-<header><strong>Household mosquito survey</strong></header>
+<header><strong>Household mosquito survey</strong><div class="menu"><button id="enter-counts">Enter counts</button><button id="save-counts" hidden>Save counts</button><button id="load">Open saved counts</button><input type="file" id="file" accept=".json,application/json" hidden><button id="reset" hidden>Clear counts</button></div></header>
+<dialog id="count-dialog" aria-labelledby="count-title">
+<form id="count-form" autocomplete="off">
+<h2 id="count-title">Enter survey counts</h2>
+<p>Use approved totals for the same reporting period. Enter one completion per eligible, consenting household.</p>
+<div class="count-fields">
+<label>Completed surveys<input id="count-completed" type="number" step="1" min="0" max="100000000" required></label>
+<label>Started surveys (including completed)<input id="count-started" type="number" step="1" min="0" max="100000000" required></label>
+<label>Overall study target (optional)<input id="count-target" type="number" step="1" min="1" max="100000000"></label>
+<label>Households with repeat attempts (optional)<input id="count-repeat" type="number" step="1" min="0" max="100000000"></label>
+<label>Counts as of (local time)<input id="count-as-of" type="datetime-local" step="1" required></label>
+</div>
+<p id="count-access-note" class="help" hidden>Changing the totals or reporting time displays one combined total for all access methods.</p>
+<details id="count-area-details">
+<summary>Counts by block group (optional)</summary>
+<p>Enter the 12-digit Wake County Census GEOID to shade the map, or label an area without a GEOID. Any completions beyond the listed counts appear as Unassigned.</p>
+<div id="count-areas"></div>
+<button id="add-count-area" type="button">Add block group</button>
+</details>
+<p id="count-error" role="alert"></p>
+<div class="menu">
+<button type="submit">Apply counts</button>
+<button id="cancel-counts" type="button">Cancel</button>
+</div>
+</form>
+</dialog>
+<template id="count-area-template">
+<fieldset class="count-area">
+<legend>Block group</legend>
+<div class="count-fields">
+<label>Census GEOID (optional)<input name="geoid" type="text" inputmode="numeric" maxlength="12" pattern="[0-9]{12}"></label>
+<label>Area label (if no GEOID)<input name="area-label" type="text" maxlength="80"></label>
+<label>Completed in this group<input name="completed" type="number" step="1" min="0" max="100000000" required></label>
+<label>Group target (optional)<input name="target" type="number" step="1" min="1" max="100000000"></label>
+</div>
+<button type="button" data-remove-area>Remove block group</button>
+</fieldset>
+</template>
 <main><h1>Survey field monitor</h1>
-<div class="meta" data-snapshot><span class="pill" id="source"></span> &nbsp; <span id="asof"></span></div>
+<p class="help">Counts stay in this tab. Reloading restores the sample data. Use <strong>Save counts</strong> to keep a copy on your computer.</p>
+<p id="message" role="status" aria-live="polite"></p>
+<div class="meta"><span class="pill" id="source"></span> &nbsp; <span id="asof"></span></div>
 <div class="grid" id="study-grid">
-<section data-snapshot><h2>Surveys completed</h2><div id="completed" class="big"></div><div class="stripe"><div class="flex"><span class="ring" id="ring2" aria-hidden="true"></span><div><strong id="target"></strong><div class="key">of study target completed</div></div></div></div><div class="stripe"><div class="flex"><span class="ring" id="ring" aria-hidden="true"></span><div><strong id="rate"></strong><div class="key">of started surveys completed</div></div></div><p class="key" id="progress"></p></div><h3>By access method</h3><table class="minimal"><thead><tr><th>Method</th><th>Started¹</th><th>Complete</th></tr></thead><tbody id="access"></tbody></table><small>¹ Includes completed surveys.</small></section>
-<section><h2>Wake County block groups</h2><p class="help" id="mapnote"></p><div id="map"></div></section>
-<section class="flags" data-snapshot><h2>Repeat attempts</h2><div class="big alert" id="repeat"></div><p>household IDs with more than one recorded attempt</p><p class="key stripe">Review signal only. Revisiting a survey may be legitimate. Keep individual case review in the authorized survey system.</p></section>
-<section class="wide" data-snapshot><div class="headrow"><div><h2>Progress by census block group</h2><p class="help">Completed surveys compared with each group’s sampling target.</p></div><label>Show <select id="filter"><option value="all">All groups</option><option value="below">Below target</option><option value="met">Target met</option></select></label></div><div class="tablewrap"><table class="bars"><thead><tr><th>Block group</th><th>Completed</th><th>Target</th><th>Progress</th><th>Still needed</th></tr></thead><tbody id="groups"></tbody></table></div><p id="empty" hidden>No groups match this view.</p></section></div>
-<footer>Household mosquito survey · Recruitment monitoring</footer></main>
+<section><h2>Surveys completed</h2><div id="completed" class="big"></div><div class="stripe"><div class="flex"><span class="ring" id="ring2" aria-hidden="true"></span><div><strong id="target"></strong><div class="key">of study target completed</div></div></div></div><div class="stripe"><div class="flex"><span class="ring" id="ring" aria-hidden="true"></span><div><strong id="rate"></strong><div class="key">of started surveys completed</div></div></div><p class="key" id="progress"></p></div><h3>By access method</h3><table class="minimal"><thead><tr><th>Method</th><th>Started¹</th><th>Complete</th></tr></thead><tbody id="access"></tbody></table><small>¹ Includes completed surveys.</small></section>
+<section><h2>Wake County block groups</h2><p class="help" id="mapnote"></p><div id="map"></div><div class="key" id="legend"></div></section>
+<section class="flags"><h2>Repeat attempts</h2><div class="big alert" id="repeat"></div><p>household IDs with more than one recorded attempt</p><p class="key stripe">Review signal only. Revisiting a survey may be legitimate. Keep individual case review in the authorized survey system.</p></section>
+<section class="wide"><div class="headrow"><div><h2>Progress by census block group</h2><p class="help">Completed surveys compared with each group’s sampling target.</p></div><label>Show <select id="filter"><option value="all">All groups</option><option value="below">Below target</option><option value="met">Target met</option></select></label></div><div class="tablewrap"><table class="bars"><thead><tr><th>Block group</th><th>Completed</th><th>Target</th><th>Progress</th><th>Still needed</th></tr></thead><tbody id="groups"></tbody></table></div><p id="empty" hidden>No groups match this view.</p></section></div>
+<details><summary>Data and import format</summary><p>Open a local aggregate JSON file using the example structure below. Proposed metric: count one completed survey per consenting, eligible household. Apply the consent, eligibility and household deduplication rules before import. Verify block groups and mutually exclusive access methods against the sampling roster. The completion percentage among starts and progress toward a target use different denominators. Neither estimates the invited-household response rate. For map shading, add the 12-digit 2020 Wake County block-group GEOID as the optional string field <code>geoid</code>. Use one aggregate row per GEOID. Leave the field out for unknown assignments. Targets are supplied by the study. Multiple attempts from the same eligible household contribute at most one completion. The repeat-attempt metric counts distinct household IDs, once each. Keep household IDs, addresses and individual responses out of the file.</p><p>Use <strong>Enter counts</strong> to type totals directly. Changes stay in this tab. Choose <strong>Save counts</strong> to keep an aggregate snapshot on your computer and reopen it later with <strong>Open saved counts</strong>.</p><button id="template">Download example JSON</button></details><footer>Household mosquito survey · Recruitment monitoring</footer></main>
 <script type="application/json" id="wake-boundaries">
 {"viewBox":"0 0 448.0 413.9","paths":[
 ["371830501001","M215.9,221.0 216.0,220.5 216.0,220.3 216.0,220.1 216.0,219.8 216.0,219.7 216.0,219.5 216.0,219.2 216.0,219.1 216.2,219.1 216.8,219.1 217.0,219.1 217.0,218.9 217.0,218.3 217.0,218.1 217.0,217.9 217.1,217.4 217.1,217.2 217.1,217.1 217.1,216.7 217.1,216.6 217.1,216.4 217.1,215.8 217.1,215.5 217.1,215.3 217.2,214.5 217.2,214.2 217.4,214.2 217.9,214.3 218.1,214.3 218.1,214.2 218.2,214.1 218.2,214.0 218.4,214.0 218.9,214.0 219.1,214.0 219.2,214.0 219.6,214.1 219.7,214.1 219.7,214.2 219.7,214.5 219.7,214.6 219.7,214.8 219.6,215.4 219.6,215.6 219.6,215.7 219.6,216.3 219.6,216.5 219.6,216.7 219.5,217.1 219.5,217.3 219.5,217.5 219.5,218.0 219.5,218.2 219.5,218.4 219.5,219.0 219.5,219.2 219.5,219.3 219.5,219.7 219.4,219.8 219.4,219.9 219.4,220.1 219.4,220.2 219.4,220.3 219.4,220.4 219.4,220.4 219.4,220.6 219.4,221.2 219.4,221.4 219.4,221.6 219.4,222.1 219.4,222.3 219.3,222.5 219.3,223.1 219.3,223.3 219.3,223.5 219.3,223.9 219.3,224.1 219.3,224.3 219.3,224.5 219.3,225.0 219.2,225.2 219.1,225.2 218.8,225.2 218.7,225.2 218.5,225.2 217.9,225.2 217.7,225.2 217.7,225.0 217.7,224.4 217.7,224.2 217.8,224.0 217.8,223.4 217.8,223.2 217.8,223.1 217.8,222.5 217.8,222.3 217.8,222.1 217.9,221.5 217.9,221.3 217.7,221.3 217.1,221.3 216.9,221.2 216.7,221.2 216.1,221.2 215.9,221.2Z"],
@@ -617,8 +664,41 @@
 "use strict";
 const sample={schemaVersion:1,asOf:"2026-11-01T17:00:00Z",repeatHouseholds:4,groups:[{label:"Group A",completed:16,target:25},{label:"Group B",completed:23,target:25},{label:"Group C",completed:25,target:25},{label:"Group D",completed:8,target:25},{label:"Group E",completed:17,target:25},{label:"Group F",completed:11,target:25}],access:[{label:"Personal link / QR",started:73,completed:64},{label:"Short URL + ID",started:44,completed:36}]};
 const by=id=>document.getElementById(id), sum=(rows,key)=>rows.reduce((s,r)=>s+r[key],0), count=n=>Number.isSafeInteger(n)&&n>=0&&n<=100000000, pct=(n,d)=>d?(100*n/d).toFixed(1).replace(/\.0$/,"")+"%":"—";
+function keys(v,names){return v&&typeof v==="object"&&!Array.isArray(v)&&Object.keys(v).sort().join("|")===names.split(" ").sort().join("|")}
 const wakeBoundaries = JSON.parse(by("wake-boundaries").textContent);
-const data = sample;
+const wakeGeoids = new Set(wakeBoundaries.paths.map(([geoid]) => geoid));
+
+function valid(d){
+const hasTarget = Object.hasOwn(d ?? {}, "studyTarget");
+const fields = "schemaVersion asOf repeatHouseholds groups access" + (hasTarget ? " studyTarget" : "");
+if(!keys(d,fields)||d.schemaVersion!==1||!(d.repeatHouseholds===null||count(d.repeatHouseholds))
+    ||(hasTarget&&d.studyTarget!==null&&!count(d.studyTarget))||typeof d.asOf!=="string"||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(d.asOf)||!Number.isFinite(Date.parse(d.asOf))||new Date(d.asOf).toISOString()!==d.asOf.replace("Z",".000Z"))throw Error("Check the version, repeat count and UTC timestamp.");
+const mappedGeoids = new Set();
+for (const [rows, fields] of [[d.groups, "label completed target"], [d.access, "label started completed"]]) {
+    if (!Array.isArray(rows) || rows.length > 1000) throw Error("Provide an array of aggregate rows.");
+    const labels = new Set();
+    for (const row of rows) {
+        const mapped = rows === d.groups && row && Object.hasOwn(row, "geoid");
+        const expected = mapped ? fields + " geoid" : fields;
+        if (mapped) {
+            if (!wakeGeoids.has(row.geoid) || mappedGeoids.has(row.geoid)) {
+                throw Error("Each mapped group needs a unique 2020 Wake County block-group GEOID.");
+            }
+            mappedGeoids.add(row.geoid);
+        }
+        if (!keys(row, expected) || typeof row.label !== "string" || !row.label.trim()
+            || row.label.length > 80 || labels.has(row.label.trim().toLowerCase())
+            || !fields.split(" ").filter(field => field !== "label").every(field => count(row[field]))) {
+            throw Error("Check aggregate row fields, unique labels and whole-number counts.");
+        }
+        labels.add(row.label.trim().toLowerCase());
+        if ("started" in row && row.completed > row.started) {
+            throw Error("Completed exceeds started in an access method.");
+        }
+    }
+}
+if(sum(d.groups,"completed")!==sum(d.access,"completed"))throw Error("Completed counts differ between block groups and access methods.");return d}
+let data=sample,example=true,request=0;
 
 function cell(tr,v){const el=document.createElement("td");el.textContent=String(v);tr.append(el);return el}
 function rows(id,list,fn){const root=by(id);root.replaceChildren();list.forEach((item,i)=>{const tr=document.createElement("tr");fn(tr,item,i);root.append(tr)})}
@@ -629,19 +709,163 @@ function renderMap() {
     map.setAttribute("viewBox", wakeBoundaries.viewBox);
     map.setAttribute("class", "map");
     map.setAttribute("role", "img");
-    map.setAttribute("aria-label", "2020 Wake County Census block-group boundaries");
-    for (const [, outline] of wakeBoundaries.paths) {
+    map.setAttribute("aria-label", "Wake County census block groups. Recruitment figures appear in the table.");
+
+    const mapped = new Map(data.groups.filter(group => group.geoid).map(group => [group.geoid, group]));
+    for (const [geoid, outline] of wakeBoundaries.paths) {
+        const group = mapped.get(geoid);
         const path = document.createElementNS(ns, "path");
         path.setAttribute("d", outline);
         path.setAttribute("fill-rule", "evenodd");
-        path.setAttribute("fill", "#c9cebf");
+        let fill = "#c9cebf";
+        if (group && group.target > 0) {
+            const progress = group.completed / group.target;
+            fill = progress >= 1 ? "#367f70" : progress >= .5 ? "#8fb9a2" : "#dfb85f";
+        }
+        path.setAttribute("fill", fill);
+        if (group) {
+            const title = document.createElementNS(ns, "title");
+            title.textContent = group.label + " · " + (group.target
+                ? pct(group.completed, group.target) + " of target"
+                : "Target unavailable");
+            path.append(title);
+        }
         map.append(path);
     }
+
     by("map").replaceChildren(map);
-    by("mapnote").textContent = "2020 Census boundaries. Counts below use sample data.";
+    const mapSource = "2020 Census boundaries.";
+    const coverage = example
+        ? " The example counts are fictional."
+        : " Mapped " + mapped.size + " of " + data.groups.length + " aggregate rows.";
+    by("mapnote").textContent = mapSource + coverage;
+    by("legend").textContent = mapped.size
+        ? "Green: target met · Light green: 50% to below target · Gold: under 50% · Gray: no target or match."
+        : "Import an approved snapshot with block-group GEOIDs to shade the map.";
 }
 
-function render(){const done=sum(data.groups,"completed"),target=sum(data.groups,"target"),starts=sum(data.access,"started");by("completed").textContent=done.toLocaleString();by("source").textContent="Illustrative data";by("asof").textContent="Sample survey snapshot";const tOk=!data.groups.some(g=>g.target===0)&&target>0;by("target").textContent=tOk?pct(done,target)+" ("+done+" of "+target+")":"Target unavailable";by("ring2").style.background="conic-gradient(#367f70 0 "+(tOk?Math.min(100,100*done/target):0)+"%, #dde1d8 0)";by("rate").textContent=pct(done,starts)+" ("+done+" of "+starts+")";by("progress").textContent=starts+" started · "+(starts-done)+" in progress";by("ring").style.background="conic-gradient(#367f70 0 "+(starts?100*done/starts:0)+"%, #dde1d8 0)";by("repeat").textContent=data.repeatHouseholds;rows("access",data.access,(tr,a)=>{cell(tr,a.label);cell(tr,a.started);cell(tr,a.completed)});renderMap();groups()}
-by("filter").onchange=groups;
-render();
+function render(){const done=sum(data.groups,"completed"),target=studyTarget(data),starts=sum(data.access,"started");
+by("save-counts").hidden=example;by("completed").textContent=done.toLocaleString();by("source").textContent=example?"Illustrative data":"Study counts";by("asof").textContent=example?"Synthetic survey snapshot":"Snapshot as of "+data.asOf;by("reset").hidden=example;const tOk=target>0;by("target").textContent=tOk?pct(done,target)+" ("+done+" of "+target+")":"Target unavailable";by("ring2").style.background="conic-gradient(#367f70 0 "+(tOk?Math.min(100,100*done/target):0)+"%, #dde1d8 0)";by("rate").textContent=pct(done,starts)+" ("+done+" of "+starts+")";by("progress").textContent=starts+" started · "+(starts-done)+" in progress";by("ring").style.background="conic-gradient(#367f70 0 "+(starts?100*done/starts:0)+"%, #dde1d8 0)";by("repeat").textContent=data.repeatHouseholds??"—";rows("access",data.access,(tr,a)=>{cell(tr,a.label);cell(tr,a.started);cell(tr,a.completed)});renderMap();groups()}
+function studyTarget(snapshot) {
+    if (Object.hasOwn(snapshot, "studyTarget")) return snapshot.studyTarget;
+    return snapshot.groups.some(group => group.target === 0) ? null : sum(snapshot.groups, "target");
+}
+
+function addCountArea(group) {
+    const row = by("count-area-template").content.firstElementChild.cloneNode(true);
+    row.querySelector("[name=geoid]").value = group?.geoid ?? "";
+    row.querySelector("[name=area-label]").value = group?.label ?? "";
+    row.querySelector("[name=completed]").value = group?.completed ?? "";
+    row.querySelector("[name=target]").value = group?.target || "";
+    row.querySelector("[data-remove-area]").onclick = () => row.remove();
+    by("count-areas").append(row);
+    return row;
+}
+
+function openCounts() {
+    const existing = example ? null : data;
+    by("count-started").value = existing ? sum(existing.access, "started") : "";
+    by("count-completed").value = existing ? sum(existing.groups, "completed") : "";
+    by("count-target").value = existing ? studyTarget(existing) || "" : "";
+    by("count-repeat").value = existing?.repeatHouseholds ?? "";
+    const asOf = existing ? new Date(existing.asOf) : new Date();
+    const localTime = new Date(asOf.getTime() - asOf.getTimezoneOffset() * 60000);
+    const timeField = by("count-as-of");
+    timeField.value = localTime.toISOString().slice(0, 19);
+    timeField.dataset.originalValue = timeField.value;
+    timeField.dataset.originalTime = existing?.asOf ?? "";
+    const access = existing?.access ?? [];
+    by("count-access-note").hidden = access.length === 0
+        || (access.length === 1 && access[0].label === "All access methods");
+    const areas = existing?.groups.filter(group =>
+        group.geoid || group.label !== "Unassigned" || group.target !== 0
+    ) ?? [];
+    by("count-areas").replaceChildren();
+    areas.forEach(addCountArea);
+    by("count-area-details").open = areas.length > 0;
+    by("count-error").textContent = "";
+    by("count-dialog").showModal();
+    by("count-completed").focus();
+}
+
+function fieldCount(input) {
+    return input.value === "" ? null : Number(input.value);
+}
+
+function enteredSnapshot() {
+    const completed = fieldCount(by("count-completed"));
+    const started = fieldCount(by("count-started"));
+    if (!count(completed) || !count(started) || completed > started) {
+        throw new Error("Enter whole-number totals. Completed surveys cannot exceed started surveys.");
+    }
+    const timeField = by("count-as-of");
+    const asOf = new Date(timeField.value);
+    if (!Number.isFinite(asOf.getTime())) throw new Error("Choose the date and time for these counts.");
+    const asOfUtc = (timeField.value === timeField.dataset.originalValue && timeField.dataset.originalTime)
+        || asOf.toISOString().replace(/\.\d{3}Z$/, "Z");
+
+    const areaCounts = Array.from(by("count-areas").children, row => {
+        const geoid = row.querySelector("[name=geoid]").value.trim();
+        const label = row.querySelector("[name=area-label]").value;
+        if (!geoid && !label.trim()) throw new Error("Enter a Census GEOID or label for each area.");
+        return {
+            ...(geoid ? {geoid} : {}),
+            label: label.trim() ? label : geoid,
+            completed: fieldCount(row.querySelector("[name=completed]")),
+            target: fieldCount(row.querySelector("[name=target]")) ?? 0
+        };
+    });
+    const assigned = sum(areaCounts, "completed");
+    if (assigned > completed) throw new Error("The block-group counts exceed the total completed surveys.");
+    if (assigned < completed || areaCounts.length === 0) {
+        const unassigned = areaCounts.find(group => !group.geoid && group.label.trim().toLowerCase() === "unassigned");
+        if (unassigned) unassigned.completed += completed - assigned;
+        else areaCounts.push({label:"Unassigned", completed:completed - assigned, target:0});
+    }
+
+    const existingAccess = example ? [] : data.access;
+    const unchangedAccessTotals = existingAccess.length > 0 && data.asOf === asOfUtc
+        && sum(existingAccess,"started") === started && sum(existingAccess,"completed") === completed;
+    return valid({
+        schemaVersion:1,
+        asOf:asOfUtc,
+        repeatHouseholds:fieldCount(by("count-repeat")),
+        studyTarget:fieldCount(by("count-target")),
+        groups:areaCounts,
+        access:unchangedAccessTotals ? existingAccess : [{label:"All access methods", started, completed}]
+    });
+}
+
+function downloadCounts(snapshot, filename) {
+    const link = document.createElement("a");
+    const url = URL.createObjectURL(new Blob([JSON.stringify(snapshot, null, 2)], {type:"application/json"}));
+    link.href = url;
+    link.download = filename;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+by("enter-counts").onclick = openCounts;
+by("add-count-area").onclick = () => addCountArea().querySelector("[name=geoid]").focus();
+by("cancel-counts").onclick = () => by("count-dialog").close();
+by("save-counts").onclick = () => downloadCounts(data, "survey-counts.json");
+by("count-form").onsubmit = event => {
+    event.preventDefault();
+    let next;
+    try {
+        next = enteredSnapshot();
+    } catch (error) {
+        by("count-error").textContent = error.message;
+        return;
+    }
+    request++;
+    data = next;
+    example = false;
+    by("filter").value = "all";
+    render();
+    by("count-dialog").close();
+    by("message").textContent = "Counts applied. Use Save counts to keep them for later.";
+};
+
+by("filter").onchange=groups;by("load").onclick=()=>by("file").click();by("reset").onclick=()=>{request++;data=sample;example=true;by("count-form").reset();delete by("count-as-of").dataset.originalTime;delete by("count-as-of").dataset.originalValue;by("count-areas").replaceChildren();by("filter").value="all";by("message").textContent="";render()};by("file").onchange=async e=>{const f=e.target.files[0];if(!f)return;e.target.value="";const token=++request;try{if(f.size>2000000)throw Error("Use a saved counts file of 2 MB or smaller.");const next=valid(JSON.parse(await f.text()));if(token!==request)return;data=next;example=JSON.stringify(next)===JSON.stringify(sample);by("filter").value="all";render();by("message").textContent="Aggregate snapshot loaded."}catch(err){if(token===request)by("message").textContent="File could not be loaded. "+(err instanceof SyntaxError?"Invalid JSON.":err.message)+" Previous snapshot retained."}};by("template").onclick=()=>downloadCounts(sample,"example-survey-aggregates.json");render();
 </script></html>
